@@ -2,16 +2,18 @@
 
 为三星手机设计的陌生来电代接应用。手机通过三星文本通话获取来电转写，使用本地短答或 DeepSeek 生成回复，再由三星系统声音或 MiniMax 本人音色播出。运行时无需电脑常开，云端对话与合成需要网络。
 
-当前源码基于 **0.12.1-standby**。适配重点为 Galaxy S23 Ultra、Android 16、One UI 8.5。其他机型、语言和电话应用版本需实机验证。此工程是 [MKtalk/AICallAgent](https://github.com/MKtalk/AICallAgent) 的独立衍生版。
+当前版本 **0.12.2**。适配重点为 Galaxy S23 Ultra、Android 16、One UI 8.5。其他机型、语言和电话应用版本需实机验证。此工程是 [MKtalk/AICallAgent](https://github.com/MKtalk/AICallAgent) 的独立衍生版。
 
-## 第一次使用
+## 下载安装
 
-**[从下载源码到第一通电话，分步配置](docs/使用与排障.md)**
+**[下载 Android 安装包 · v0.12.2](https://github.com/liuyize6699-bot/AICallAgent-DeepSeek/releases/download/v0.12.2/AI-Call-Agent-DeepSeek-0.12.2.apk)**　·　[版本说明和校验文件](https://github.com/liuyize6699-bot/AICallAgent-DeepSeek/releases/tag/v0.12.2)　·　[第一次使用指南](docs/使用与排障.md)
 
-仓库当前提供源码，未发布可直接安装的 APK。首次安装需要一台开发电脑和一部支持中文文本通话的三星手机。已拿到可信安装包的用户可先确认三星文本通话，再从指南第 3 节开始设置。
+需要 Android 12 或更高版本、支持中文文本通话的三星手机和自己的 DeepSeek API Key。手机可直接安装 APK。仅在自行编译时需要开发电脑。
+
+> 已装同包名调试版的用户请保留原应用。正式签名不同，无法直接覆盖。卸载会清除本机配置和回复记录。
 
 1. 手动试通三星文本通话，确认对方能听到你输入的回复。
-2. 在电脑上下载源码，用 Android Studio 打开并运行到手机。
+2. 在手机上下载并安装上方 APK，打开 AI Call Agent。
 3. 在手机填写自己的 DeepSeek API Key，先使用三星系统声音。**这条路线不需要 MiniMax 或 Shizuku。**
 4. 点「一键开启」，完成电话、联系人、通知、来电筛选和无障碍设置。看到「已待命」后，用未保存的知情测试号码拨入。
 5. 如需本人音色，按指南第 6 节设置 MiniMax 和 Shizuku。更改设置后回到首页重新开启。
@@ -59,6 +61,6 @@ python scripts/verify-unit-tests.py
 
 密钥、个人资料、音色配置及回复记录请留在设备上。云端对话可能向 DeepSeek 发送转写、上下文及配置的参考资料，语音合成会向 MiniMax 发送待播报文字与音色参数。只填写允许发送的内容，按服务商计费规则使用。仅使用获授权的音色，并确认来电处理和告知要求。
 
-仓库不含实际密钥、音色样本、个人配置、通话记录、签名文件或安装包。测试中的人名和对话均为示例。无障碍、来电筛选和 Shizuku 涉及敏感权限，请先审查代码。
+源码与发布包不含个人密钥、音色样本、私人配置、通话记录或签名私钥。测试中的人名和对话均为示例。无障碍、来电筛选和 Shizuku 涉及敏感权限，请先审查代码。
 
 来源、修改与第三方许可见 [UPSTREAM.md](UPSTREAM.md)、[LICENSE](LICENSE) 和 [NOTICE](NOTICE)。

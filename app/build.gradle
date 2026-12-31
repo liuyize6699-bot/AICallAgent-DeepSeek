@@ -10,8 +10,8 @@ android {
         applicationId = 'com.aicallagent.app'
         minSdk = 31
         targetSdk = 36
-        versionCode = 14
-        versionName = "0.12.1-standby"
+        versionCode = 15
+        versionName = "0.12.2"
         testInstrumentationRunner = 'com.aicallagent.app.DeviceChecks'
     }
 
@@ -23,7 +23,7 @@ android {
     lint {
         warningsAsErrors = false
         abortOnError = true
-        checkReleaseBuilds = false
+        checkReleaseBuilds = true
     }
 
     sourceSets.main.java.exclude '**/LiteRtModelDriver.java'
