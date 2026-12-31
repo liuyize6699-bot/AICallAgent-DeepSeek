@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace = 'com.aicallagent.app'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = 'com.aicallagent.app'
+        minSdk = 31
+        targetSdk = 36
+        versionCode = 14
+        versionName = "0.12.1-standby"
+        testInstrumentationRunner = 'com.aicallagent.app.DeviceChecks'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        warningsAsErrors = false
+        abortOnError = true
+        checkReleaseBuilds = false
+    }
+
+    sourceSets.main.java.exclude '**/LiteRtModelDriver.java'
+}
+
+// Match the four standalone AARs used by the device build.
+dependencies {
+    ['api', 'provider', 'aidl', 'shared'].each { module ->
+        implementation "dev.rikka.shizuku:${module}:13.1.5@aar"
+    }
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20250517'
+}
+
+// Provide only JVM test libraries for the optional Windows JUnit runner.
+tasks.register('prepareJvmTests', Sync) {
+    dependsOn 'compileDebugUnitTestJavaWithJavac'
+    from(configurations.named('debugUnitTestRuntimeClasspath').map { config ->
+        config.incoming.artifactView {
+            componentFilter { component ->
+                component instanceof org.gradle.api.artifacts.component.ModuleComponentIdentifier &&
+                    component.group in ['junit', 'org.hamcrest', 'org.json']
+            }
+        }.files
+    })
+    into(layout.buildDirectory.dir('jvm-test-libs'))
+}
